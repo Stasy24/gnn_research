@@ -1,0 +1,59 @@
+seed 0 gnn_L0 trained, best val 0.00659, 22s
+seed 0 gnn_L1 trained, best val 0.00657, 81s
+seed 0 gnn_L2 trained, best val 0.00654, 167s
+seed 0 gnn_L3 trained, best val 0.00654, 292s
+seed 0 gnn_L4 trained, best val 0.00654, 458s
+seed 0 gnn_L3_noevent trained, best val 0.00781, 599s
+seed 0 evaluated, 658s
+seed 1 gnn_L0 trained, best val 0.00666, 677s
+seed 1 gnn_L1 trained, best val 0.00663, 726s
+seed 1 gnn_L2 trained, best val 0.00656, 818s
+seed 1 gnn_L3 trained, best val 0.00658, 941s
+seed 1 gnn_L4 trained, best val 0.00661, 1093s
+seed 1 gnn_L3_noevent trained, best val 0.00806, 1227s
+seed 1 evaluated, 1275s
+seed 2 gnn_L0 trained, best val 0.00655, 1293s
+seed 2 gnn_L1 trained, best val 0.00650, 1332s
+seed 2 gnn_L2 trained, best val 0.00643, 1399s
+seed 2 gnn_L3 trained, best val 0.00643, 1510s
+seed 2 gnn_L4 trained, best val 0.00644, 1664s
+seed 2 gnn_L3_noevent trained, best val 0.00798, 1772s
+seed 2 evaluated, 1839s
+seed 3 gnn_L0 trained, best val 0.00663, 1857s
+seed 3 gnn_L1 trained, best val 0.00660, 1905s
+seed 3 gnn_L2 trained, best val 0.00659, 1986s
+seed 3 gnn_L3 trained, best val 0.00660, 2116s
+seed 3 gnn_L4 trained, best val 0.00657, 2272s
+seed 3 gnn_L3_noevent trained, best val 0.00786, 2406s
+seed 3 evaluated, 2452s
+seed 4 gnn_L0 trained, best val 0.00662, 2468s
+seed 4 gnn_L1 trained, best val 0.00651, 2502s
+seed 4 gnn_L2 trained, best val 0.00644, 2560s
+seed 4 gnn_L3 trained, best val 0.00644, 2638s
+seed 4 gnn_L4 trained, best val 0.00644, 2757s
+seed 4 gnn_L3_noevent trained, best val 0.00825, 2834s
+seed 4 evaluated, 2884s
+
+== test_seen ==
+model            MAE, s                 hot-edge MAE, s          routing regret, %     
+free_flow          2.12 [ 1.96, 2.29]    95.98 [91.19,100.90]      4.85 [ 3.89, 5.90]  
+type_hour_table    0.71 [ 0.69, 0.73]    10.81 [10.22,11.43]       0.12 [ 0.09, 0.14]  
+gbdt               0.65 [ 0.64, 0.67]     9.02 [ 8.40, 9.65]       0.11 [ 0.10, 0.14]  
+gnn_L0             0.65 [ 0.63, 0.66]     8.81 [ 8.15, 9.51]       0.12 [ 0.10, 0.15]  
+gnn_L1             0.65 [ 0.63, 0.66]     8.86 [ 8.20, 9.57]       0.11 [ 0.09, 0.14]  
+gnn_L2             0.63 [ 0.62, 0.65]     8.01 [ 7.52, 8.53]       0.11 [ 0.09, 0.13]  
+gnn_L3             0.63 [ 0.62, 0.65]     8.07 [ 7.60, 8.59]       0.11 [ 0.09, 0.13]  
+gnn_L4             0.64 [ 0.62, 0.65]     8.20 [ 7.72, 8.74]       0.11 [ 0.09, 0.13]  
+gnn_L3_noevent     0.69 [ 0.67, 0.71]    10.57 [10.14,11.06]       0.11 [ 0.09, 0.14]  
+
+== test_unseen ==
+model            MAE, s                 hot-edge MAE, s          routing regret, %     
+free_flow          2.18 [ 2.01, 2.37]   116.78 [112.05,121.24]     4.68 [ 3.64, 5.72]  
+type_hour_table    0.69 [ 0.67, 0.72]    11.00 [ 9.94,12.20]       0.12 [ 0.09, 0.15]  
+gbdt               0.66 [ 0.64, 0.68]    11.07 [ 9.99,12.18]       0.13 [ 0.10, 0.16]  
+gnn_L0             0.66 [ 0.64, 0.68]    10.79 [ 9.90,11.69]       0.13 [ 0.10, 0.16]  
+gnn_L1             0.66 [ 0.64, 0.68]    10.86 [ 9.94,11.82]       0.13 [ 0.10, 0.16]  
+gnn_L2             0.64 [ 0.62, 0.66]     9.61 [ 9.09,10.12]       0.13 [ 0.11, 0.16]  
+gnn_L3             0.64 [ 0.62, 0.66]     9.67 [ 9.15,10.19]       0.12 [ 0.10, 0.15]  
+gnn_L4             0.64 [ 0.63, 0.66]     9.82 [ 9.30,10.34]       0.12 [ 0.10, 0.15]  
+gnn_L3_noevent     0.67 [ 0.65, 0.69]    10.54 [ 9.83,11.27]       0.12 [ 0.09, 0.14]  

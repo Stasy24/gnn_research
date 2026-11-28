@@ -1,0 +1,48 @@
+E15 bench: malls [5409, 7735, 9171, 1649, 5796, 7113], days 4/set, origins 22, pairs 15, budget 500.0 ms
+cpu: Intel(R) Core(TM) i9-14900HX, python 3.12.13
+mall 5409 seen: 1320 queries so far, 6s
+mall 5409 unseen: 1320 queries so far, 10s
+mall 7735 seen: 2640 queries so far, 16s
+mall 7735 unseen: 2640 queries so far, 20s
+mall 9171 seen: 3960 queries so far, 22s
+mall 9171 unseen: 3960 queries so far, 24s
+mall 1649 seen: 5280 queries so far, 30s
+mall 1649 unseen: 5280 queries so far, 34s
+mall 5796 seen: 6600 queries so far, 40s
+mall 5796 unseen: 6600 queries so far, 45s
+mall 7113 seen: 7920 queries so far, 48s
+mall 7113 unseen: 7920 queries so far, 50s
+fault error: 50/50 correct fallbacks, 0 errors
+fault nan: 50/50 correct fallbacks, 0 errors
+fault timeout: 50/50 correct fallbacks, 0 errors
+
+regret, test_seen (mean %, 95% CI by mall-day; share of queries > 1%)
+  classic  16.246 [13.909, 18.619]  >1%: 12.7%  n=7920
+  table    0.436 [0.175, 0.761]  >1%: 2.2%  n=7920
+  gbdt     0.003 [0.002, 0.005]  >1%: 0.1%  n=7920
+  gnn      0.004 [0.002, 0.006]  >1%: 0.1%  n=7920
+  diff gbdt-classic -16.243 pp [-18.617, -13.906]
+  diff gbdt-table   -0.432 pp [-0.758, -0.172]
+  diff gnn-gbdt     +0.001 pp [-0.001, +0.002]
+  diff gnn-classic  -16.242 pp [-18.615, -13.903]
+
+regret, test_unseen (mean %, 95% CI by mall-day; share of queries > 1%)
+  classic  17.282 [14.391, 20.161]  >1%: 11.7%  n=7920
+  table    0.065 [0.050, 0.079]  >1%: 1.5%  n=7920
+  gbdt     0.002 [0.001, 0.003]  >1%: 0.0%  n=7920
+  gnn      0.001 [0.001, 0.002]  >1%: 0.0%  n=7920
+  diff gbdt-classic -17.280 pp [-20.159, -14.390]
+  diff gbdt-table   -0.063 pp [-0.077, -0.048]
+  diff gnn-gbdt     -0.001 pp [-0.002, +0.000]
+  diff gnn-classic  -17.281 pp [-20.159, -14.390]
+
+latency, ms (median / p95)
+  classic cold: 0.38 / 0.59 (n=2112)  warm: 0.11 / 0.25 (n=13728)  inference_cold: 0.22 / 0.32 (n=2112)
+  table   cold: 0.56 / 0.82 (n=2112)  warm: 0.11 / 0.26 (n=13728)  inference_cold: 0.40 / 0.58 (n=2112)
+  gbdt    cold: 3.54 / 5.38 (n=1584)  warm: 0.11 / 0.25 (n=14256)  inference_cold: 3.34 / 5.19 (n=1584)
+  gnn     cold: 4.06 / 7.30 (n=2112)  warm: 0.11 / 0.25 (n=13728)  inference_cold: 3.85 / 7.12 (n=2112)
+
+exactness: ALT == Dijkstra in 100.00% of 7920 queries; median expanded ALT 24, A* 70, Dijkstra 188; search ms (warm) ALT 0.07, Dijkstra 0.09
+
+criteria: {'C1_seen': True, 'C1_unseen': True, 'C3': True, 'C4': True, 'C5': True}
+total 76s

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маршрути в ТРЦ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M2 14V6h4v4h4V2h4v12z%22 fill=%22%231d5bc6%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Маршрути в ТРЦ з урахуванням натовпу</h1>
+  <p class="lede">Нейромережа оцінює, скільки часу займе кожен прохід зараз, а пошук (ALT/A*) будує найшвидший маршрут.
+    Якщо модель недоступна або помиляється, сервіс будує маршрут класично, за довжиною й швидкістю.</p>
+</header>
+
+<main class="layout">
+  <aside class="controls" aria-label="Параметри">
+    <label class="field">ТРЦ
+      <select id="mall"></select>
+    </label>
+    <div class="row">
+      <label class="field">День
+        <input id="day" type="number" min="0" max="999" value="1">
+      </label>
+      <label class="field">Події дня
+        <select id="events">
+          <option value="seen">знайомі моделі</option>
+          <option value="unseen">нові для моделі</option>
+        </select>
+      </label>
+    </div>
+
+    <fieldset class="field time">
+      <legend>Час <output id="clock">13:00</output></legend>
+      <input id="time" type="range" min="0" max="143" value="36" aria-label="Час доби">
+      <div id="timeline" class="timeline" aria-hidden="true"></div>
+      <button id="play" type="button" class="ghost">Відтворити день</button>
+    </fieldset>
+
+    <label class="field">Звідки
+      <select id="source"></select>
+    </label>
+    <label class="field">Куди
+      <select id="target"></select>
+    </label>
+    <p class="hint">Або клацніть на плані: перше клацання задає старт, друге — ціль.</p>
+
+    <label class="field">Модель ваг
+      <select id="model">
+        <option value="gbdt">Градієнтний бустинг з датчиками</option>
+        <option value="gnn">Просторово-часова GNN</option>
+        <option value="table">Таблиця «тип проходу × година»</option>
+      </select>
+    </label>
+    <label class="check"><input id="accessible" type="checkbox"> Без сходів і ескалаторів</label>
+
+    <details class="advanced">
+      <summary>Для демонстрації</summary>
+      <label class="field">Алгоритм пошуку
+        <select id="algorithm">
+          <option value="alt">ALT (орієнтири)</option>
+          <option value="astar">A* (евклід)</option>
+          <option value="dijkstra">Дейкстра</option>
+        </select>
+      </label>
+      <label class="field">Збій моделі
+        <select id="fault">
+          <option value="">немає</option>
+          <option value="error">модель впала</option>
+          <option value="nan">некоректні ваги</option>
+          <option value="timeout">перевищено час</option>
+        </select>
+      </label>
+    </details>
+  </aside>
+
+  <section class="plan" aria-label="План ТРЦ">
+    <div class="plan-bar">
+      <div class="seg" role="radiogroup" aria-label="Що показує колір проходів">
+        <button type="button" role="radio" aria-checked="true" data-view="true">Як насправді</button>
+        <button type="button" role="radio" aria-checked="false" data-view="pred">Як оцінила модель</button>
+      </div>
+      <div class="legend">
+        <span class="ramp" aria-hidden="true"></span><span>вільно</span><span>затор</span>
+        <span class="key ai">маршрут з моделлю</span><span class="key classic">класичний</span>
+        <span class="key sensor">датчик</span>
+      </div>
+    </div>
+    <div id="floors" class="floors"></div>
+    <p id="banner" class="banner" hidden></p>
+  </section>
+
+  <section class="results" aria-label="Порівняння маршрутів">
+    <table id="compare">
+      <thead><tr><th></th><th class="ai">З моделлю</th><th class="classic">Класичний</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">Фактичний і найкращий час рахує симулятор, який знає справжній стан ТРЦ. Модель цього не бачить:
+      їй доступні лише показання датчиків (10% вузлів) до поточного моменту. Це модель ТРЦ, а не вимірювання.</p>
+    <h2>Події дня</h2>
+    <ul id="eventlist" class="events"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

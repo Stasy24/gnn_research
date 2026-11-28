@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {"id": "entrance_main", "x": 0, "y": 0, "floor": 1, "kind": "entrance"},
+    {"id": "f1_a", "x": 20, "y": 0, "floor": 1},
+    {"id": "f1_b", "x": 40, "y": 0, "floor": 1},
+    {"id": "f1_c", "x": 40, "y": 20, "floor": 1},
+    {"id": "f1_esc", "x": 20, "y": 20, "floor": 1, "kind": "escalator"},
+    {"id": "f1_elev", "x": 45, "y": 20, "floor": 1, "kind": "elevator"},
+    {"id": "f2_esc", "x": 20, "y": 20, "floor": 2, "kind": "escalator"},
+    {"id": "f2_elev", "x": 45, "y": 20, "floor": 2, "kind": "elevator"},
+    {"id": "f2_a", "x": 30, "y": 20, "floor": 2},
+    {"id": "f2_b", "x": 30, "y": 0, "floor": 2}
+  ],
+  "edges": [
+    {"a": "entrance_main", "b": "f1_a"},
+    {"a": "f1_a", "b": "f1_b"},
+    {"a": "f1_b", "b": "f1_c"},
+    {"a": "f1_a", "b": "f1_esc"},
+    {"a": "f1_c", "b": "f1_elev"},
+    {"a": "f1_esc", "b": "f2_esc", "accessible": false},
+    {"a": "f1_elev", "b": "f2_elev"},
+    {"a": "f2_esc", "b": "f2_a"},
+    {"a": "f2_elev", "b": "f2_a"},
+    {"a": "f2_a", "b": "f2_b"}
+  ],
+  "shops": [
+    {"id": "zara", "name": "Zara", "category": "одяг", "floor": 1, "node_id": "f1_b", "hours": "10:00-22:00"},
+    {"id": "aroma", "name": "Aroma Kava", "category": "кав'ярня", "floor": 2, "node_id": "f2_b", "hours": "09:00-22:00"},
+    {"id": "nike", "name": "Nike", "category": "взуття", "floor": 2, "node_id": "f2_a", "hours": "10:00-22:00"}
+  ]
+}

@@ -1,0 +1,21 @@
+seed 1: baselines fitted, 50s
+  [gnn_L6] epoch  5 val log-MSE 0.00709
+  [gnn_L6] epoch 10 val log-MSE 0.00709
+  [gnn_L6] epoch 15 val log-MSE 0.00727
+  [gnn_L6] epoch 20 val log-MSE 0.00717
+  [gnn_L6] epoch 25 val log-MSE 0.00713
+seed 1: 6-layer GNN fitted (best val log-MSE 0.00701), 483s
+  [gnn_L3] epoch  5 val log-MSE 0.00708
+  [gnn_L3] epoch 10 val log-MSE 0.00712
+  [gnn_L3] epoch 15 val log-MSE 0.00725
+  [gnn_L3] epoch 20 val log-MSE 0.00715
+  [gnn_L3] epoch 25 val log-MSE 0.00711
+seed 1: 3-layer GNN fitted (best val log-MSE 0.00698), 719s
+  [gnn_L0] epoch  5 val log-MSE 0.00743
+  [gnn_L0] epoch 10 val log-MSE 0.00726
+  [gnn_L0] epoch 15 val log-MSE 0.00729
+  [gnn_L0] epoch 20 val log-MSE 0.00720
+  [gnn_L0] epoch 25 val log-MSE 0.00719
+seed 1: 0-layer GNN fitted (best val log-MSE 0.00715), 771s
+seed 1: main evaluation done, 853s
+seed 1: done, 876s

@@ -1,0 +1,41 @@
+seed 0 fitted, 6s
+seed 0 done, 16s, queries so far 6240
+seed 1 fitted, 21s
+seed 1 done, 30s, queries so far 12480
+seed 2 fitted, 35s
+seed 2 done, 46s, queries so far 18720
+
+queries: 18720; same-floor share 34.6%; mean hops 13.6
+
+predictor            mean |ln p/c|           regret all %   same floor  cross floor  optimal share %
+free_flow                    0.016   4.850 [ 3.944, 5.720]        0.001        7.414             87.8
+oracle                       0.000   0.000 [ 0.000, 0.000]        0.000        0.000            100.0
+table                        0.006   0.021 [ 0.004, 0.052]        0.001        0.031             97.1
+gbdt_static                  0.002   0.020 [ 0.003, 0.051]        0.001        0.029             96.6
+gbdt_events(known)           0.002   0.018 [ 0.001, 0.049]        0.000        0.027             96.1
+gbdt_sensors_10%             0.002   0.005 [ 0.001, 0.012]        0.000        0.008             96.9
+noise_0.1                    0.080   0.077 [ 0.066, 0.088]        0.008        0.114             92.7
+noise_0.25                   0.199   0.651 [ 0.582, 0.722]        0.152        0.915             86.6
+noise_0.5                    0.399   2.652 [ 2.418, 2.905]        0.954        3.550             76.9
+noise_1.0                    0.797  13.022 [11.717,14.341]        9.539       14.864             59.5
+
+Paired differences of regret vs truth, % points (A - B, negative = A better), 95% CI by mall:
+  free_flow - table: +4.829 [+3.921, +5.704]
+  table - gbdt_events(known): +0.003 [+0.002, +0.004]
+  table - gbdt_sensors_10%: +0.015 [+0.002, +0.040]
+  free_flow - gbdt_sensors_10%: +4.844 [+3.939, +5.718]
+  free_flow - oracle: +4.850 [+3.944, +5.720]
+
+Free-flow regret by scenario (%):
+  atrium_event     n= 2880 regret 4.601  optimal share  87.5%  cross-floor share 65.0%
+  friday_evening   n= 2880 regret 3.921  optimal share  88.6%  cross-floor share 64.7%
+  lunch_peak       n= 2880 regret 6.146  optimal share  87.5%  cross-floor share 64.6%
+  normal           n= 1440 regret 5.061  optimal share  87.9%  cross-floor share 67.1%
+  sale             n= 2880 regret 5.487  optimal share  86.7%  cross-floor share 65.7%
+  vertical_outage  n= 2880 regret 4.334  optimal share  88.0%  cross-floor share 65.6%
+  wing_closure     n= 2880 regret 4.503  optimal share  88.3%  cross-floor share 66.0%
+
+Detour gap (best path avoiding any edge of the optimum), 936 queries:
+  same_floor   n= 303  no alternative   1.7%  gap<1%   8.3%  gap<5%   8.6%  median gap 67.2904837874046
+  cross_floor  n= 633  no alternative   0.0%  gap<1%  14.1%  gap<5%  22.1%  median gap 15.025634665138421
+  all          n= 936  no alternative   0.5%  gap<1%  12.2%  gap<5%  17.7%  median gap 25.50253890398586

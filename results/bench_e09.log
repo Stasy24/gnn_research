@@ -1,0 +1,40 @@
+seed 0: model ready 2s
+seed 0 evaluated 4s
+seed 1: model ready 519s
+seed 1 evaluated 521s
+seed 2: model ready 978s
+seed 2 evaluated 980s
+
+one-off per mall (alt_static: landmarks + free-flow distances): 3.8 ms
+
+== test_seen ==
+method             expanded [95% CI]         setup ms  query ms  ms/q @Q=1   @Q=20  @Q=100
+dijkstra             212.8 [ 189.2, 238.8]        0.00     0.109      0.109   0.109   0.109
+euclid               111.7 [ 100.0, 125.1]        0.05     0.083      0.134   0.085   0.083
+alt_recompute         29.2 [  26.8,  31.7]        1.10     0.045      1.146   0.100   0.056
+alt_static            56.5 [  51.6,  62.4]        0.01     0.057      0.066   0.057   0.057
+learned_cert          89.6 [  81.6,  98.4]        3.78     0.093      3.870   0.282   0.131
+hybrid_recompute      27.7 [  25.7,  30.1]        4.88     0.079      4.957   0.323   0.128
+hybrid_static         51.6 [  47.6,  56.2]        3.79     0.091      3.877   0.280   0.129
+paired differences in expanded nodes (A - B), negative = A better, 95% CI by mall
+  hybrid_recompute - alt_recompute: -1.40 [-1.90, -0.93]
+  hybrid_static - alt_static: -4.92 [-6.99, -3.09]
+  learned_cert - alt_static: +33.07 [+25.41, +41.21]
+  alt_static - alt_recompute: +27.33 [+24.46, +30.84]
+  hybrid_static - alt_recompute: +22.42 [+20.39, +24.63]
+
+== test_unseen ==
+method             expanded [95% CI]         setup ms  query ms  ms/q @Q=1   @Q=20  @Q=100
+dijkstra             195.9 [ 173.4, 219.8]        0.00     0.100      0.100   0.100   0.100
+euclid               105.8 [  94.2, 118.6]        0.05     0.079      0.128   0.082   0.080
+alt_recompute         29.2 [  26.9,  31.7]        0.98     0.046      1.029   0.095   0.056
+alt_static            54.4 [  49.1,  60.8]        0.01     0.056      0.065   0.056   0.056
+learned_cert          86.3 [  77.2,  96.7]        3.66     0.091      3.751   0.274   0.127
+hybrid_recompute      27.7 [  25.6,  30.0]        4.64     0.079      4.723   0.312   0.126
+hybrid_static         50.4 [  45.9,  56.0]        3.67     0.090      3.760   0.273   0.127
+paired differences in expanded nodes (A - B), negative = A better, 95% CI by mall
+  hybrid_recompute - alt_recompute: -1.42 [-1.88, -0.96]
+  hybrid_static - alt_static: -4.00 [-5.57, -2.56]
+  learned_cert - alt_static: +31.89 [+24.48, +39.78]
+  alt_static - alt_recompute: +25.28 [+22.31, +29.14]
+  hybrid_static - alt_recompute: +21.28 [+18.65, +24.38]

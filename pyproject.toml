@@ -1,0 +1,42 @@
+[project]
+name = "mallnav-backend"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.162.7",
+    "httpx>=0.28.1",
+    "numpy>=2.5.4",
+    "opencv-python-headless>=5.0.0.93",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.3",
+    "pytest>=9.2.0",
+    "python-multipart>=0.0.33",
+    "uvicorn[standard]>=0.54.0",
+]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+lightglue = { git = "https://github.com/cvg/LightGlue.git" }
+
+[dependency-groups]
+ml = [
+    "lightglue",
+    "matplotlib>=3.11.2",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.23.0",
+]
+
+[tool.uv]
+# lightglue depends on opencv-python; we already use opencv-python-headless (same cv2 module)
+override-dependencies = ["opencv-python ; sys_platform == 'never'"]

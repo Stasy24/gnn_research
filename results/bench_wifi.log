@@ -1,0 +1,63 @@
+seed 0 fitted, 423s
+seed 0 done, 445s
+seed 1 fitted, 459s
+seed 1 done, 479s
+seed 2 fitted, 495s
+seed 2 done, 527s
+
+== test_seen: 14624 hot rows, 858876 rows, 9720 queries ==
+model                hot MAE, s [CI]          MAE all, s regret % [CI]            hot/table
+table                 7.165 [ 6.011, 8.407]       0.2028  0.0239 [ 0.0038, 0.0611]       1.000
+gbdt_static           6.628 [ 5.359, 7.946]       0.1523  0.0225 [ 0.0029, 0.0597]       0.925
+gbdt_cameras_10%      4.942 [ 4.179, 5.870]       0.0999  0.0080 [ 0.0010, 0.0201]       0.690
+wifi_npa4             6.546 [ 5.188, 8.057]       0.1372  0.0303 [ 0.0036, 0.0680]       0.914
+wifi_default          6.192 [ 5.265, 7.217]       0.1320  0.0227 [ 0.0031, 0.0598]       0.864
+wifi_npa15            5.698 [ 4.686, 6.876]       0.1240  0.0248 [ 0.0032, 0.0632]       0.795
+wifi_p0.2             6.687 [ 5.656, 7.789]       0.1450  0.0231 [ 0.0035, 0.0602]       0.933
+wifi_p0.8             6.060 [ 5.117, 7.062]       0.1289  0.0331 [ 0.0050, 0.0736]       0.846
+wifi_default@p0.2    58.517 [53.769,63.593]       1.0795  0.0947 [ 0.0476, 0.1448]       8.167
+wifi_default@p0.8    69.319 [64.821,74.626]       1.5066  0.1768 [ 0.1276, 0.2268]       9.675
+oracle                0.000 [ 0.000, 0.000]       0.0000  0.0000 [ 0.0000, 0.0000]       0.000
+free_flow            101.138 [95.163,107.459]       1.8299  4.9507 [ 4.0877, 5.7553]      14.116
+paired vs table (A - table; negative = A better), 95% CI by mall
+  gbdt_static          hot MAE  -0.537 [ -1.284, +0.132]   regret  -0.0014 [ -0.0031, +0.0001]
+  gbdt_cameras_10%     hot MAE  -2.223 [ -2.854, -1.476]   regret  -0.0159 [ -0.0416, -0.0019]
+  wifi_npa4            hot MAE  -0.619 [ -1.551, +0.454]   regret  +0.0064 [ -0.0028, +0.0219]
+  wifi_default         hot MAE  -0.973 [ -1.694, -0.116]   regret  -0.0012 [ -0.0031, +0.0006]
+  wifi_npa15           hot MAE  -1.467 [ -2.107, -0.741]   regret  +0.0009 [ -0.0025, +0.0057]
+  wifi_p0.2            hot MAE  -0.477 [ -1.187, +0.353]   regret  -0.0008 [ -0.0027, +0.0008]
+  wifi_p0.8            hot MAE  -1.105 [ -1.813, -0.319]   regret  +0.0092 [ -0.0022, +0.0245]
+  wifi_default@p0.2    hot MAE +51.352 [+46.426,+56.760]   regret  +0.0708 [ +0.0325, +0.1104]
+  wifi_default@p0.8    hot MAE +62.154 [+56.969,+68.288]   regret  +0.1529 [ +0.1106, +0.1957]
+
+== test_unseen: 5300 hot rows, 356916 rows, 4320 queries ==
+model                hot MAE, s [CI]          MAE all, s regret % [CI]            hot/table
+table                 6.324 [ 4.732, 7.925]       0.1824  0.0043 [ 0.0025, 0.0064]       1.000
+gbdt_static           5.568 [ 3.908, 7.352]       0.1273  0.0040 [ 0.0022, 0.0060]       0.880
+gbdt_cameras_10%      5.785 [ 4.708, 6.938]       0.1012  0.0020 [ 0.0006, 0.0039]       0.915
+wifi_npa4             6.080 [ 4.518, 7.736]       0.1161  0.0029 [ 0.0009, 0.0053]       0.961
+wifi_default          6.359 [ 4.989, 7.936]       0.1200  0.0044 [ 0.0016, 0.0075]       1.005
+wifi_npa15            5.517 [ 4.238, 6.885]       0.1083  0.0026 [ 0.0009, 0.0048]       0.872
+wifi_p0.2             7.111 [ 5.361, 8.993]       0.1359  0.0029 [ 0.0008, 0.0055]       1.124
+wifi_p0.8             5.884 [ 4.640, 7.249]       0.1127  0.0044 [ 0.0016, 0.0076]       0.930
+wifi_default@p0.2    68.687 [63.347,73.998]       1.1059  0.0575 [ 0.0225, 0.1073]      10.861
+wifi_default@p0.8    81.924 [77.009,87.584]       1.5752  0.1451 [ 0.0809, 0.2251]      12.954
+oracle                0.000 [ 0.000, 0.000]       0.0000  0.0000 [ 0.0000, 0.0000]       0.000
+free_flow            120.372 [114.395,126.014]       1.8990  4.6478 [ 3.5632, 5.7460]      19.034
+paired vs table (A - table; negative = A better), 95% CI by mall
+  gbdt_static          hot MAE  -0.756 [ -1.719, +0.101]   regret  -0.0003 [ -0.0015, +0.0008]
+  gbdt_cameras_10%     hot MAE  -0.539 [ -1.499, +0.447]   regret  -0.0023 [ -0.0042, -0.0003]
+  wifi_npa4            hot MAE  -0.244 [ -1.176, +0.772]   regret  -0.0014 [ -0.0036, +0.0011]
+  wifi_default         hot MAE  +0.034 [ -0.890, +0.966]   regret  +0.0001 [ -0.0027, +0.0032]
+  wifi_npa15           hot MAE  -0.807 [ -1.525, -0.031]   regret  -0.0017 [ -0.0036, +0.0010]
+  wifi_p0.2            hot MAE  +0.787 [ -0.196, +1.777]   regret  -0.0014 [ -0.0036, +0.0016]
+  wifi_p0.8            hot MAE  -0.440 [ -1.340, +0.502]   regret  +0.0001 [ -0.0026, +0.0033]
+  wifi_default@p0.2    hot MAE +62.363 [+57.183,+68.242]   regret  +0.0532 [ +0.0193, +0.1013]
+  wifi_default@p0.8    hot MAE +75.599 [+69.956,+82.258]   regret  +0.1408 [ +0.0765, +0.2210]
+
+== Criteria (RESEARCH_LOG E12) ==
+  W1_default: False
+  W2_default: False
+  W1_by_config: {'wifi_npa4': {'test_seen': False, 'test_unseen': False}, 'wifi_default': {'test_seen': False, 'test_unseen': False}, 'wifi_npa15': {'test_seen': True, 'test_unseen': False}, 'wifi_p0.2': {'test_seen': False, 'test_unseen': False}, 'wifi_p0.8': {'test_seen': True, 'test_unseen': False}}
+  W4_mismatch_p0.2: False
+  W4_mismatch_p0.8: False

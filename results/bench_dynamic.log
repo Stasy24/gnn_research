@@ -1,0 +1,77 @@
+seed 0: 3454998 train rows, built in 3s
+seed 0 fitted, 35s
+seed 0 done, 108s
+seed 1: 3076168 train rows, built in 110s
+seed 1 fitted, 140s
+seed 1 done, 214s
+seed 2: 2776344 train rows, built in 216s
+seed 2 fitted, 240s
+seed 2 done, 318s
+
+== test_seen, horizon 0 min: 13201 hot rows, 2176 event-affected rows, 11880 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           15.49 [ 14.81, 16.07]      16.70 [  14.52,  18.13]    0.3262 [ 0.2026, 0.4615]
+persistence      4.78 [  4.40,  5.28]       1.86 [   1.67,   2.08]    0.0018 [ 0.0011, 0.0027]
+persist_true     0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+gbdt_lags        3.97 [  3.53,  4.46]       2.50 [   2.03,   3.06]    0.0025 [ 0.0010, 0.0048]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_seen, horizon 15 min: 13553 hot rows, 2214 event-affected rows, 11880 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           14.60 [ 14.07, 15.09]      16.15 [  14.23,  17.88]    0.3065 [ 0.2081, 0.4217]
+persistence     13.90 [ 13.14, 14.74]       5.94 [   5.09,   6.80]    0.0707 [ 0.0363, 0.1147]
+persist_true    13.35 [ 12.54, 14.23]       5.21 [   4.36,   6.13]    0.0985 [ 0.0409, 0.1747]
+gbdt_lags        4.35 [  3.81,  4.89]       5.32 [   4.57,   5.94]    0.0238 [ 0.0116, 0.0377]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_seen, horizon 30 min: 13498 hot rows, 2222 event-affected rows, 11880 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           15.79 [ 15.10, 16.38]      16.72 [  14.53,  18.13]    0.3423 [ 0.2051, 0.5004]
+persistence     26.20 [ 24.40, 28.08]       8.23 [   7.23,   9.21]    0.2238 [ 0.1309, 0.3509]
+persist_true    26.30 [ 24.63, 28.05]       7.94 [   6.75,   9.01]    0.3407 [ 0.1555, 0.5912]
+gbdt_lags        5.18 [  4.55,  5.82]       8.44 [   7.39,   9.30]    0.1000 [ 0.0394, 0.1900]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_seen, horizon 45 min: 13591 hot rows, 2230 event-affected rows, 11880 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           15.58 [ 15.02, 16.14]      16.06 [  14.10,  17.73]    0.3192 [ 0.1801, 0.4895]
+persistence     38.31 [ 35.80, 41.13]      11.27 [  10.16,  12.07]    0.4299 [ 0.2983, 0.5920]
+persist_true    38.86 [ 36.45, 41.55]      11.15 [   9.90,  12.05]    0.6391 [ 0.4028, 0.9160]
+gbdt_lags        6.12 [  5.43,  6.77]      10.60 [   9.35,  11.61]    0.1807 [ 0.0871, 0.3192]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_unseen, horizon 0 min: 10978 hot rows, 23 event-affected rows, 11511 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           15.40 [ 14.77, 15.97]      82.62 [  75.56,  89.09]    0.0317 [ 0.0212, 0.0453]
+persistence      5.37 [  4.90,  5.91]      31.37 [  28.61,  34.38]    0.0030 [ 0.0016, 0.0047]
+persist_true     0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+gbdt_lags        4.33 [  3.66,  5.01]      44.92 [  40.03,  50.25]    0.0021 [ 0.0011, 0.0033]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_unseen, horizon 15 min: 11292 hot rows, 24 event-affected rows, 11489 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           14.46 [ 13.86, 14.98]      92.16 [  86.75,  95.41]    0.0448 [ 0.0313, 0.0593]
+persistence     15.37 [ 14.69, 16.03]      54.13 [  48.70,  63.17]    0.0172 [ 0.0126, 0.0221]
+persist_true    14.91 [ 14.21, 15.67]      29.48 [  25.31,  36.43]    0.0384 [ 0.0105, 0.0898]
+gbdt_lags        4.27 [  3.59,  4.97]      51.33 [  46.20,  59.88]    0.0027 [ 0.0014, 0.0045]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_unseen, horizon 30 min: 11230 hot rows, 23 event-affected rows, 11481 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           15.76 [ 15.12, 16.33]      82.62 [  75.56,  89.09]    0.0662 [ 0.0559, 0.0767]
+persistence     29.69 [ 28.37, 31.07]      76.37 [  65.16,  88.61]    0.0714 [ 0.0529, 0.0912]
+persist_true    29.92 [ 28.47, 31.44]      57.40 [  45.29,  70.61]    0.1649 [ 0.0653, 0.2910]
+gbdt_lags        4.62 [  3.92,  5.35]      60.07 [  47.99,  73.23]    0.0043 [ 0.0022, 0.0068]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== test_unseen, horizon 45 min: 11292 hot rows, 24 event-affected rows, 11515 queries ==
+model          hot MAE, s [CI]          event-affected MAE, s [CI]     regret % [CI]           
+table           15.68 [ 15.06, 16.23]      92.16 [  86.75,  95.41]    0.0301 [ 0.0224, 0.0385]
+persistence     43.67 [ 41.72, 45.66]     106.57 [  99.18, 118.91]    0.1767 [ 0.1361, 0.2267]
+persist_true    44.35 [ 42.28, 46.53]      95.20 [  88.83, 105.80]    0.3121 [ 0.2075, 0.4536]
+gbdt_lags        5.27 [  4.52,  6.07]      65.46 [  60.37,  73.93]    0.0084 [ 0.0048, 0.0125]
+oracle           0.00 [  0.00,  0.00]       0.00 [   0.00,   0.00]    0.0000 [ 0.0000, 0.0000]
+
+== P1 (RESEARCH_LOG E13, interpretation fixed before the run) at 30 min ==
+  test_seen: (a) True  (b) False (best baseline gbdt_lags, regret lower CI 0.0394%) -> P1 True
+  test_unseen: (a) True  (b) False (best baseline gbdt_lags, regret lower CI 0.0022%) -> P1 True
